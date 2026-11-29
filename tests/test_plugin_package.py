@@ -35,8 +35,12 @@ def test_mcp_json_uses_documented_fields_and_a_real_entry_point():
     cfg = json.loads((PLUGIN / "mcp.json").read_text(encoding="utf-8"))
     server = cfg["mcpServers"]["ghost"]
     assert "toolPrefix" not in server
-    documented = {"command", "args", "env", "disabled", "autoApprove", "disabledTools", "url", "headers"}
+    # "type" is documented for a power's mcp.json (https://kiro.dev/docs/powers/create/, read 2026-11-27).
+    documented = {"type", "command", "args", "env", "disabled", "autoApprove", "disabledTools", "url", "headers"}
     assert set(server) <= documented
+    assert cfg.get("$schema") == "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+    assert server.get("type") == "stdio"
+    assert "disabled" not in server  # not documented for a power on that page
     assert server["command"] == "uvx"
     assert server["command"] not in ("python",)
     assert server["args"][-1] == "ghost-mcp"
