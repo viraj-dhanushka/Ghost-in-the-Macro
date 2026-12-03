@@ -22,7 +22,7 @@ If `kirocrew doctor` reports the KAS engine (Crew's chat engine) as missing, run
 kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app
 ```
 
-The app starts disabled. Crew refuses to enable a third-party app from the command line until you trust it. The first time, enable it in the Crew dashboard: Apps, Library, Ghost in the Macro, Enable, and accept the trust prompt for this app alone. After that first trust, `kirocrew app enable ghost-in-the-macro` is expected to work (not checked).
+The app starts disabled. Crew refuses to enable a third-party app from the command line until you trust it. The first time, enable it in the Crew dashboard: Apps, Library, Ghost in the Macro, Enable, and trust it when Crew asks. What that trust covers, this app only or all third-party apps: not checked. After that first trust, `kirocrew app enable ghost-in-the-macro` is expected to work (not checked).
 
 To show the manifest Crew read, and whether the app is enabled:
 
@@ -32,7 +32,7 @@ kirocrew app info ghost-in-the-macro
 
 ## Try it
 
-In a new Crew chat, ask: "Run an autopsy of `<full path to your clone>/graveyard/haunted.xlsx` and list the findings." The expected result is Finding F-001: free delivery uses `>50` while the discount uses `>=50`.
+First clone the repository: `git clone https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git`. Then, in a new Crew chat, ask: "Run an autopsy of `<full path to your clone>/graveyard/haunted.xlsx` and list the findings." Use the full path to `graveyard/haunted.xlsx` in that clone. The expected result is Finding F-001: free delivery uses `>50` while the discount uses `>=50`.
 
 ## What was checked
 

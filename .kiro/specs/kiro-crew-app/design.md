@@ -62,7 +62,7 @@ No file in the App_Root contains a key-like string or a home-folder path. Valida
 
 ### Property 8: Honest wording
 
-`crew-app/README.md` says the app is not in the Crew App Store and that Crew steps are "not checked"; `crew-app/DEVPOST.md` starts with the public URL, names the `crew-app/` folder, has at most 150 words and says "not checked in Crew". Validates: Requirements 4.5, 4.7, 6.2 to 6.5.
+`crew-app/README.md` says the app is not in the Crew App Store, says "not checked in Crew" for what was not checked, and contains the install command. `crew-app/DEVPOST.md` starts with the public URL, names the `crew-app/` folder, has at most 150 words (by `text.split()`), contains the install command, says "not in the Crew App Store" and "Not checked in Crew", and names Kiro Crew 0.14.1, 3 December 2026 and F-001. Validates: Requirements 4.5, 4.7, 6.2 to 6.6.
 
 ## Not designed here
 

@@ -6,7 +6,7 @@
 
 **Live:** https://gh-180dc96b077a480c8aba859ff54261f2.ecs.us-east-1.on.aws (the hosted copy will be taken down after judging)
 
-The live site runs this build (checked on 2026-11-27); the screenshot is from a local run of the same commit.
+The live site runs the build of commit 30d80d6 (checked on 2026-11-27). Later commits change no app code, only documentation, tests, the plugin/ and crew-app/ folders and the counts file web/kiro_facts.json, so the live /kiro page shows the counts from 30d80d6 (9 specs, 68 properties). The screenshot is from a local run of the same commit.
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ This repository was built with Kiro [specs](.kiro/specs/), [agent hooks](.kiro/h
 | Requirements headings | 101 | `.kiro/specs/*/requirements.md` |
 | Correctness properties written in design.md | 76 | `.kiro/specs/*/design.md` |
 | Spec tasks done | 317 | `.kiro/specs/*/tasks.md` |
-| Spec tasks open | 33 | `.kiro/specs/*/tasks.md` |
+| Spec tasks open | 34 | `.kiro/specs/*/tasks.md` |
 | Steering files | 6 | `.kiro/steering/*.md` |
 | Hooks | 6 | `.kiro/hooks/*.json` |
 | Custom agents | 4 | `.kiro/agents/*.json` |
@@ -45,7 +45,7 @@ This repository was built with Kiro [specs](.kiro/specs/), [agent hooks](.kiro/h
 | Property ledger rows | 76 | `docs/KIRO_PROPERTY_LEDGER.md` |
 <!-- kiro-table:end -->
 
-The story behind these numbers, with what was not used or not verified, is in [`docs/KIRO_STORY.md`](docs/KIRO_STORY.md); the property-by-property table is [`docs/KIRO_PROPERTY_LEDGER.md`](docs/KIRO_PROPERTY_LEDGER.md); the web app serves the same counts at `/kiro`.
+The story behind these numbers, with what was not used or not verified, is in [`docs/KIRO_STORY.md`](docs/KIRO_STORY.md); the property-by-property table is [`docs/KIRO_PROPERTY_LEDGER.md`](docs/KIRO_PROPERTY_LEDGER.md); the web app serves the same counts at `/kiro`. The live /kiro page shows the counts from commit 30d80d6 (9 specs, 68 properties), because the live site was not redeployed; later commits change no app code (see the top of this file).
 
 ## What it does
 
@@ -275,7 +275,7 @@ The kit holds `vba/` (each module as text, read statically), `GHOST_CONTRACT.md`
 
 The `plugin/` folder is a Kiro Power: `plugin.json`, `mcp.json` (an MCP server over stdio, started with `uvx --from git+https://github.com/viraj-dhanushka/Ghost-in-the-Macro ghost-mcp`) and eight skills in `plugin/skills/`: `getting-started` (onboarding), `autopsy`, `write-rules-spec`, `implement-from-rules`, `verify-migration`, `record-decision`, `route-migration` and `guardrails` (which carries copies of the two steering files in its `references/` folder). There is no `POWER.md` and no `plugin/steering/`; the Power follows the documented `plugin.json` format.
 
-Status in Kiro: there are six hooks. Four of the five file hooks were seen to fire in the Kiro IDE (shown by side effects, 2026-11-25); the agent-action file hook was not checked. The sixth, the PreToolUse guard, blocked the agent's own shell commands twice in this IDE; a real `atx` or `aws` block was not tried. The workspace MCP server `ghost` (`.kiro/settings/mcp.json`) was observed Connected with 13 tools in the Kiro MCP panel by the Owner on 2026-11-25 (checklist row). Installing the Power, the four agents and the `review-findings-on-create` hook are not checked in Kiro; `docs/KIRO_OWNER_CHECKLIST.md` lists the steps and its rows stay empty until the Owner records an observed result.
+Status in Kiro: there are six hooks. Four of the five file hooks were seen to fire in the Kiro IDE (shown by side effects, 2026-11-25); the agent-action file hook was not checked. The sixth, the PreToolUse guard, blocked the agent's own shell commands twice in this IDE; a real `atx` or `aws` block was not tried. The workspace MCP server `ghost` (`.kiro/settings/mcp.json`) was observed Connected with 13 tools in the Kiro MCP panel by the Owner on 2026-11-25 (checklist row). The Power was installed from the Kiro Powers panel on 2026-11-29: the Installed list showed it and its eight skills, and Kiro called `analyze_workbook` through the Power's own tool id and got F-001 on the haunted workbook. The tool list in the Power's detail view or the MCP panel is not checked. The four agents and the `review-findings-on-create` hook are not checked in Kiro; `docs/KIRO_OWNER_CHECKLIST.md` lists the steps, and a row stays empty until the Owner records an observed result.
 
 In this path an AI agent in Kiro writes `logic.py` from the rules spec, and the same verifier that checks the web app's transpiler output checks it against the Referee.
 
@@ -300,7 +300,7 @@ The folder [`crew-app/`](https://github.com/viraj-dhanushka/Ghost-in-the-Macro/t
 kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app
 ```
 
-The app starts disabled. Crew refuses to enable it from the command line until you trust it once in the dashboard (Apps, Library, Ghost in the Macro, Enable); `crew-app/README.md` has the details and what it needs (Kiro Crew 0.13.0 or later, `uv`, LibreOffice).
+The app starts disabled. Crew refused the command-line enable, and enabling it in the dashboard (Apps, Library, Ghost in the Macro, Enable) worked. Command-line enable after that: not checked. `crew-app/README.md` has the details and what it needs (Kiro Crew 0.13.0 or later, `uv`, LibreOffice).
 
 Checked by the owner on 3 December 2026 in Kiro Crew 0.14.1: installed from the git subfolder, enabled in the dashboard, and an autopsy of `graveyard/haunted.xlsx` in a Crew chat reported Finding F-001. Not checked in Crew: that Crew lists the 14 tools and 8 skills, which tools the chat called, the manifest endpoint, and every tool other than the autopsy. The repository tests check the manifest, the paths, the skill copies and the MCP command.
 

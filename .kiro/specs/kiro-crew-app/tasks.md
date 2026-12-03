@@ -23,5 +23,6 @@ Build `crew-app/` and its repository tests. Everything that needs Crew is left a
 - [x] 8. Regenerate the ledger outputs with `scripts/kiro_ledger.py` and run `--check`
 - [x] 9. Run the new tests, the full suite and `scripts/preflight_demo.sh --submit`
 - [x] 10. Commit locally, no push
-- [x] 11. Owner checks in Crew (Requirements 2.10, 2.11, 3): install, enable and the F-001 autopsy done by the Owner on 3 December 2026 in Kiro Crew 0.14.1; the tools and skills listing, the manifest endpoint and doctor after the KAS install are not checked
+- [x] 11. Owner checks in Crew, done on 3 December 2026 in Kiro Crew 0.14.1: doctor run and reported (its only failure was the missing KAS engine), install, dashboard enable, and the F-001 autopsy
 - [x] 12. After the Owner's report: write-up lines (Requirement 5.6) and Submission_Text (Requirement 6.6) updated
+- [ ] 13. Owner checks in Crew still open (not checked in Crew): Crew listing the 14 tools and 8 skills, which tools the chat called, the manifest endpoint, every tool other than the autopsy, and doctor after the KAS install

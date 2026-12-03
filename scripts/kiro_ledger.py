@@ -444,7 +444,9 @@ def render_story(f: dict) -> str:
          f"Workspace files Kiro reads: {len(f['steering'])} steering files (.kiro/steering), {len(f['hooks'])} hooks (.kiro/hooks), "
          f"{len(f['agents'])} agents (.kiro/agents), {len(kiro_specs)} specs (.kiro/specs)"],
         excerpts(r".", 2, where="Hooks confirmed firing in the Kiro IDE") + excerpts(r"Analyze Requirements", 1),
-        ["Kiro Crew: " + ("named in the usage log" if crew else "no entry in the usage log names it, so it is not claimed."),
+        ["Kiro Crew: " + ("used only to install and run the Crew app; not checked in Crew: the tool and skill listing, which tools the chat "
+                          "called, the manifest endpoint, other tools, doctor after the KAS install." if crew
+                          else "no entry in the usage log names it, so it is not claimed."),
          "Kiro Web: " + ("named in the usage log" if web_n else "no entry in the usage log names it, so it is not claimed."),
          "The log does not compare surfaces. Whether the surfaces differed for this project is not recorded here."],
         ["[OWNER: which surfaces you used, and how they differed for you (speed, feel, what you preferred and why).]"])
@@ -539,8 +541,9 @@ def render_story(f: dict) -> str:
         [f"{len(f['skills'])} skills (plugin/skills/*/SKILL.md): {', '.join(f['skills'])}",
          "Power manifest: plugin/plugin.json; MCP config: plugin/mcp.json"],
         excerpts(r".", 2, where="Power layout") + excerpts(r".", 1, where="R-15 Power packaging"),
-        ["Installing the Power through the Kiro Powers panel is a row in docs/KIRO_OWNER_CHECKLIST.md with an empty Result "
-         "cell: not checked in Kiro.",
+        ["The Power was installed from the Kiro Powers panel on 2026-11-29: the Installed list showed it and its eight skills, "
+         "and Kiro called analyze_workbook through the Power's own tool id and got F-001 on the haunted workbook "
+         "(docs/KIRO_OWNER_CHECKLIST.md). Not checked: the tool list in the Power's detail view or the MCP panel.",
          "The AWS Transform Kiro Power is documented by AWS; not installed or tested with Ghost (docs/AWS_TRANSFORM_FACTS.md)."],
         ["[OWNER: your experience installing and using the Power.]"])
     return "\n".join(L).rstrip("\n") + "\n"

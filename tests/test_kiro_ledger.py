@@ -164,7 +164,7 @@ def test_lines_that_say_not_claimed_are_not_counted_as_naming_a_surface(monkeypa
 def test_the_story_says_web_is_not_claimed_and_crew_is_named_in_the_required_words():
     story = (ROOT / "docs/KIRO_STORY.md").read_text(encoding="utf-8")
     assert "Kiro Web: no entry in the usage log names it, so it is not claimed" in story
-    assert "Kiro Crew: named in the usage log" in story
+    assert "Kiro Crew: used only to install and run the Crew app; not checked in Crew: the tool and skill listing, which tools the chat called, the manifest endpoint, other tools, doctor after the KAS install." in story
 
 
 def test_explicit_feature_property_comments_bind_a_row_before_any_guess():

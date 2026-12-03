@@ -187,6 +187,8 @@ def test_devpost_text_is_short_honest_and_starts_with_the_url():
     assert "not in the Crew App Store" in text
     assert "Kiro Crew 0.14.1" in text and "3 December 2026" in text and "F-001" in text
     assert "14 tools" in text and "eight skills" in text
+    assert "Not checked in Crew" in text
+    assert "kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app" in text
 
 
 def test_main_readme_has_the_crew_app_section():

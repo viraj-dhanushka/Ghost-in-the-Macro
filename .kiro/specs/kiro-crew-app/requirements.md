@@ -222,3 +222,4 @@ Read on the day this spec was written; each date is the "Page updated" line in t
 4. No Crew agent.
 5. The prize rule accepts the subfolder link; the description names the `crew-app/` folder.
 6. Baseline: 2154 passed, 4 skipped at 07b40a8, from the agent's own run, recorded as such in the usage log.
+7. 3 December 2026: the Owner chose to update the write-up lines and Submission_Text after the install, enable and F-001 autopsy, with the remaining Requirement 3 checks kept as 'not checked in Crew'. This sets aside 5.6, 5.7 and 6.5 for those checks.
