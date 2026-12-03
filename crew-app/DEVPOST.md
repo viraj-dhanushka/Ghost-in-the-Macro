@@ -1,0 +1,5 @@
+https://github.com/viraj-dhanushka/Ghost-in-the-Macro/tree/main/crew-app
+
+The app is the `crew-app/` folder of the repository. It gives Kiro Crew the `ghost` MCP server (14 tools, started with `uvx`) and eight skills: autopsy, write-rules-spec, implement-from-rules, verify-migration, record-decision, route-migration, getting-started and guardrails. With them Crew can examine an Excel workbook, write its logic as plain-English rules traced to cells, check a Python rewrite against the original workbook recalculated by headless LibreOffice, and record a human decision when the workbook contradicts itself. It runs no macros and needs no credentials.
+
+Installed from the git subfolder; not in the Crew App Store. Use in Crew: not checked in Crew.

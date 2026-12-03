@@ -2,8 +2,8 @@
   "generated_by": "scripts/kiro_ledger.py",
   "items": [
     {
-      "count": 9,
-      "detail": "front-door (feature), ghost-in-the-macro (feature), kiro-surfaces (feature), large-workbook-lane (feature), live-fixes-2026-11-24 (bugfix), readable-proof (feature), review-fixes-2026-11-24 (bugfix), trial-by-workbook (feature), vba-on-screen (feature)",
+      "count": 10,
+      "detail": "front-door (feature), ghost-in-the-macro (feature), kiro-crew-app (feature), kiro-surfaces (feature), large-workbook-lane (feature), live-fixes-2026-11-24 (bugfix), readable-proof (feature), review-fixes-2026-11-24 (bugfix), trial-by-workbook (feature), vba-on-screen (feature)",
       "label": "Kiro specs",
       "source": ".kiro/specs/*/.config.kiro"
     },
@@ -14,22 +14,22 @@
       "source": ".kiro/specs"
     },
     {
-      "count": 92,
+      "count": 101,
       "label": "Requirements headings",
       "source": ".kiro/specs/*/requirements.md"
     },
     {
-      "count": 68,
+      "count": 76,
       "label": "Correctness properties written in design.md",
       "source": ".kiro/specs/*/design.md"
     },
     {
-      "count": 305,
+      "count": 315,
       "label": "Spec tasks done",
       "source": ".kiro/specs/*/tasks.md"
     },
     {
-      "count": 32,
+      "count": 35,
       "label": "Spec tasks open",
       "source": ".kiro/specs/*/tasks.md"
     },
@@ -68,8 +68,8 @@
       "source": "tests/**/*.py"
     },
     {
-      "count": 68,
-      "detail": "covered 41, ambiguous 8, not covered 19",
+      "count": 76,
+      "detail": "covered 49, ambiguous 8, not covered 19",
       "label": "Property ledger rows",
       "source": "docs/KIRO_PROPERTY_LEDGER.md"
     }

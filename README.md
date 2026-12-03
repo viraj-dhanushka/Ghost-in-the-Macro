@@ -30,19 +30,19 @@ This repository was built with Kiro [specs](.kiro/specs/), [agent hooks](.kiro/h
 <!-- kiro-table:begin -->
 | What | Count | Counted from |
 |---|---|---|
-| Kiro specs | 9 | `.kiro/specs/*/.config.kiro` |
+| Kiro specs | 10 | `.kiro/specs/*/.config.kiro` |
 | Spec folders that are not specs | 1 | `.kiro/specs` |
-| Requirements headings | 92 | `.kiro/specs/*/requirements.md` |
-| Correctness properties written in design.md | 68 | `.kiro/specs/*/design.md` |
-| Spec tasks done | 305 | `.kiro/specs/*/tasks.md` |
-| Spec tasks open | 32 | `.kiro/specs/*/tasks.md` |
+| Requirements headings | 101 | `.kiro/specs/*/requirements.md` |
+| Correctness properties written in design.md | 76 | `.kiro/specs/*/design.md` |
+| Spec tasks done | 315 | `.kiro/specs/*/tasks.md` |
+| Spec tasks open | 35 | `.kiro/specs/*/tasks.md` |
 | Steering files | 6 | `.kiro/steering/*.md` |
 | Hooks | 6 | `.kiro/hooks/*.json` |
 | Custom agents | 4 | `.kiro/agents/*.json` |
 | MCP tools | 14 | `mcp_server/server.py (TOOLS)` |
 | Power skills | 8 | `plugin/skills/*/SKILL.md` |
 | Test files that use Hypothesis | 33 | `tests/**/*.py` |
-| Property ledger rows | 68 | `docs/KIRO_PROPERTY_LEDGER.md` |
+| Property ledger rows | 76 | `docs/KIRO_PROPERTY_LEDGER.md` |
 <!-- kiro-table:end -->
 
 The story behind these numbers, with what was not used or not verified, is in [`docs/KIRO_STORY.md`](docs/KIRO_STORY.md); the property-by-property table is [`docs/KIRO_PROPERTY_LEDGER.md`](docs/KIRO_PROPERTY_LEDGER.md); the web app serves the same counts at `/kiro`.
@@ -292,6 +292,16 @@ The agent must not change behaviour without a recorded Decision (see the `guardr
 
 The `.kiro/` folder (steering, hooks, specs, agents) is committed to this repository on purpose and is not ignored by `.gitignore`. `docs/KIRO_USAGE.md` logs how Kiro was used.
 
+## Kiro Crew app
+
+The folder [`crew-app/`](https://github.com/viraj-dhanushka/Ghost-in-the-Macro/tree/main/crew-app) is a Kiro Crew app: the `ghost` MCP server (14 tools) and the eight skills of the Power, with no UI page, backend process or cron job. It is installed from the git subfolder and is not in the Crew App Store:
+
+```
+kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app
+```
+
+The app starts disabled; `crew-app/README.md` has the enable step and what it needs (Kiro Crew 0.13.0 or later, `uv`, LibreOffice). The repository tests check the manifest, the paths, the skill copies and the MCP command. Running it inside Crew has not been checked yet.
+
 ## Excel-saved test files
 
 Ghost can only say "checked against Excel" when a workbook carries values that Excel itself calculated and saved. Files written by openpyxl or LibreOffice have no such values, and the report then says "not cross-checked against Excel" instead of "pass".
@@ -342,6 +352,7 @@ Before the spec was written, the feasibility of the approach (LibreOffice as a r
 - `web/`: the FastAPI app (templates, static files, jobs, sessions).
 - `mcp_server/`: the MCP server used by the Power.
 - `plugin/`: the Kiro Power (manifest, MCP config, skills).
+- `crew-app/`: the Kiro Crew app (manifest, skill copies, README); installed from the git subfolder.
 - `samples/`: scripts that generate the sample workbooks (they are not committed as files).
 - `scripts/`: `demo.sh`, `ghost-py` (runs the venv's Python for hooks), `ghost_hook.py` and the ECS deploy script.
 - `.kiro/`: steering, hooks, specs and agents.
