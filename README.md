@@ -6,7 +6,7 @@
 
 **Live:** https://gh-180dc96b077a480c8aba859ff54261f2.ecs.us-east-1.on.aws (the hosted copy will be taken down after judging)
 
-The live site runs the build of commit 30d80d6 (checked on 2026-11-27); the screenshot is from a local run of that commit. Later commits change no app code: only documentation, specs, tests, the ledger script scripts/kiro_ledger.py, the plugin/ and crew-app/ folders, and the counts file web/kiro_facts.json. So the live /kiro page shows the counts from 30d80d6 (9 specs, 68 correctness properties), while the numbers in this README are current.
+The live site runs the build of commit 30d80d6 (checked on 2026-11-27); the screenshot is from a local run of an earlier commit, 3e5e510 (2026-11-26); the web templates and styles changed after it, and whether the verdict card looks different on 30d80d6 is not checked. Later commits change no app code: only documentation, specs, tests, the ledger script scripts/kiro_ledger.py, the plugin/ and crew-app/ folders, and the counts file web/kiro_facts.json. So the live /kiro page shows the counts from 30d80d6 (9 specs, 68 correctness properties), while the numbers in this README are current.
 
 ```mermaid
 flowchart LR
