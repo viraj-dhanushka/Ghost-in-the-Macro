@@ -6,7 +6,7 @@
 
 **Live:** https://gh-180dc96b077a480c8aba859ff54261f2.ecs.us-east-1.on.aws (the hosted copy will be taken down after judging)
 
-The live site runs the build of commit 30d80d6 (checked on 2026-11-27). Later commits change no app code, only documentation, tests, the plugin/ and crew-app/ folders and the counts file web/kiro_facts.json, so the live /kiro page shows the counts from 30d80d6 (9 specs, 68 properties). The screenshot is from a local run of the same commit.
+The live site runs the build of commit 30d80d6 (checked on 2026-11-27); the screenshot is from a local run of that commit. Later commits change no app code: only documentation, specs, tests, the ledger script scripts/kiro_ledger.py, the plugin/ and crew-app/ folders, and the counts file web/kiro_facts.json. So the live /kiro page shows the counts from 30d80d6 (9 specs, 68 correctness properties), while the numbers in this README are current.
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ This repository was built with Kiro [specs](.kiro/specs/), [agent hooks](.kiro/h
 | Property ledger rows | 76 | `docs/KIRO_PROPERTY_LEDGER.md` |
 <!-- kiro-table:end -->
 
-The story behind these numbers, with what was not used or not verified, is in [`docs/KIRO_STORY.md`](docs/KIRO_STORY.md); the property-by-property table is [`docs/KIRO_PROPERTY_LEDGER.md`](docs/KIRO_PROPERTY_LEDGER.md); the web app serves the same counts at `/kiro`. The live /kiro page shows the counts from commit 30d80d6 (9 specs, 68 properties), because the live site was not redeployed; later commits change no app code (see the top of this file).
+The story behind these numbers, with what was not used or not verified, is in [`docs/KIRO_STORY.md`](docs/KIRO_STORY.md); the property-by-property table is [`docs/KIRO_PROPERTY_LEDGER.md`](docs/KIRO_PROPERTY_LEDGER.md); the web app serves the same counts at `/kiro` (the live copy shows the counts from commit 30d80d6).
 
 ## What it does
 
