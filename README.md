@@ -34,8 +34,8 @@ This repository was built with Kiro [specs](.kiro/specs/), [agent hooks](.kiro/h
 | Spec folders that are not specs | 1 | `.kiro/specs` |
 | Requirements headings | 101 | `.kiro/specs/*/requirements.md` |
 | Correctness properties written in design.md | 76 | `.kiro/specs/*/design.md` |
-| Spec tasks done | 315 | `.kiro/specs/*/tasks.md` |
-| Spec tasks open | 35 | `.kiro/specs/*/tasks.md` |
+| Spec tasks done | 317 | `.kiro/specs/*/tasks.md` |
+| Spec tasks open | 33 | `.kiro/specs/*/tasks.md` |
 | Steering files | 6 | `.kiro/steering/*.md` |
 | Hooks | 6 | `.kiro/hooks/*.json` |
 | Custom agents | 4 | `.kiro/agents/*.json` |
@@ -300,7 +300,9 @@ The folder [`crew-app/`](https://github.com/viraj-dhanushka/Ghost-in-the-Macro/t
 kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app
 ```
 
-The app starts disabled; `crew-app/README.md` has the enable step and what it needs (Kiro Crew 0.13.0 or later, `uv`, LibreOffice). The repository tests check the manifest, the paths, the skill copies and the MCP command. Running it inside Crew has not been checked yet.
+The app starts disabled. Crew refuses to enable it from the command line until you trust it once in the dashboard (Apps, Library, Ghost in the Macro, Enable); `crew-app/README.md` has the details and what it needs (Kiro Crew 0.13.0 or later, `uv`, LibreOffice).
+
+Checked by the owner on 3 December 2026 in Kiro Crew 0.14.1: installed from the git subfolder, enabled in the dashboard, and an autopsy of `graveyard/haunted.xlsx` in a Crew chat reported Finding F-001. Not checked in Crew: that Crew lists the 14 tools and 8 skills, which tools the chat called, the manifest endpoint, and every tool other than the autopsy. The repository tests check the manifest, the paths, the skill copies and the MCP command.
 
 ## Excel-saved test files
 

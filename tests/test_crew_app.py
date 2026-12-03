@@ -185,7 +185,7 @@ def test_devpost_text_is_short_honest_and_starts_with_the_url():
     assert len(text.split()) <= 150
     assert "crew-app/" in text
     assert "not in the Crew App Store" in text
-    assert "not checked in Crew" in text
+    assert "Kiro Crew 0.14.1" in text and "3 December 2026" in text and "F-001" in text
     assert "14 tools" in text and "eight skills" in text
 
 
@@ -196,3 +196,4 @@ def test_main_readme_has_the_crew_app_section():
     assert URL in section
     assert "--subdirectory crew-app" in section
     assert "not in the Crew App Store" in section
+    assert "Not checked in Crew" in section
