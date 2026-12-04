@@ -292,3 +292,130 @@ details.vba-module[open] summary::before { content: "\25BE" / ""; }
 .kiro-facts { list-style: none; padding: 0; max-width: 46rem; }
 .kiro-facts li { margin: .35rem 0; }
 .fact-count { display: inline-block; min-width: 3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Haunted night: a decorative background behind every page, added without changing any template or text.
+   Seven fixed layers on the pseudo-elements of html, body, main and .site-header. Their content is "", so
+   nothing is read out; pointer-events: none; negative z-index, so every page element paints above them.
+   Colour layers that can sit behind text (dim moon, halo, horizon glow, fog, bats, graves) keep every text
+   colour at 4.5:1 or more and --border at 3:1 or more (tests/test_web_haunted_background.py). The five fog
+   banks never overlap, so one bank is the most fog at any point. The stars are not covered by that test:
+   they are small bright dots, a few px across. The shapes (bright moon, web, ghost, pumpkin, spider) and
+   the bats' resting place appear only at 80rem and wider, in the side gutters outside the 60rem column,
+   behind no text but the focused skip link, which has its own background. Below 80rem the bats rest off
+   screen and appear only in flight. The light theme has no stars, and its moon appears only at 80rem and
+   wider. Every animation is inside the
+   reduced-motion guard; without it the scene is still. Print and forced-colours modes hide the scene. */
+:root {
+  --haunt-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMin slice'%3E%3Ccircle cx='112' cy='64' r='1.4' fill='white' opacity='0.9'/%3E%3Ccircle cx='260' cy='150' r='1' fill='white' opacity='0.6'/%3E%3Ccircle cx='395' cy='48' r='1.2' fill='white' opacity='0.8'/%3E%3Ccircle cx='520' cy='210' r='0.9' fill='white' opacity='0.5'/%3E%3Ccircle cx='640' cy='92' r='1.5' fill='white' opacity='0.9'/%3E%3Ccircle cx='770' cy='30' r='1' fill='white' opacity='0.6'/%3E%3Ccircle cx='905' cy='170' r='1.2' fill='white' opacity='0.7'/%3E%3Ccircle cx='1010' cy='70' r='0.9' fill='white' opacity='0.5'/%3E%3Ccircle cx='1150' cy='140' r='1.4' fill='white' opacity='0.8'/%3E%3Ccircle cx='1270' cy='40' r='1' fill='white' opacity='0.6'/%3E%3Ccircle cx='1420' cy='110' r='1.3' fill='white' opacity='0.8'/%3E%3Ccircle cx='1540' cy='200' r='1' fill='white' opacity='0.5'/%3E%3Ccircle cx='60' cy='260' r='1' fill='white' opacity='0.5'/%3E%3Ccircle cx='330' cy='300' r='1.2' fill='white' opacity='0.6'/%3E%3Ccircle cx='700' cy='280' r='1' fill='white' opacity='0.5'/%3E%3Ccircle cx='980' cy='330' r='1.3' fill='white' opacity='0.6'/%3E%3Ccircle cx='1330' cy='290' r='0.9' fill='white' opacity='0.5'/%3E%3Ccircle cx='1500' cy='360' r='1.1' fill='white' opacity='0.5'/%3E%3Ccircle cx='190' cy='420' r='0.9' fill='white' opacity='0.4'/%3E%3Ccircle cx='560' cy='400' r='1' fill='white' opacity='0.4'/%3E%3Ccircle cx='860' cy='450' r='0.9' fill='white' opacity='0.4'/%3E%3Ccircle cx='1220' cy='430' r='1' fill='white' opacity='0.4'/%3E%3Ccircle cx='1580' cy='60' r='1' fill='white' opacity='0.7'/%3E%3Ccircle cx='470' cy='130' r='0.8' fill='white' opacity='0.6'/%3E%3C/svg%3E");
+  --haunt-web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 170'%3E%3Cpath d='M0 0L167.1 17.6M0 0L153.5 68.3M0 0L120.8 116.7M0 0L73.6 151.0M0 0L17.6 167.1M27.8 2.9Q23.5 6.3 25.6 11.4Q20.1 13.6 20.1 19.5Q14.3 19.6 12.3 25.2Q6.7 23.3 2.9 27.8M57.7 6.1Q48.7 13.0 53.0 23.6Q41.7 28.1 41.7 40.3Q29.5 40.7 25.4 52.1Q13.9 48.3 6.1 57.7M91.5 9.6Q77.2 20.7 84.0 37.4Q66.1 44.6 66.2 63.9Q46.9 64.5 40.3 82.7Q22.0 76.6 9.6 91.5M129.3 13.6Q109.1 29.2 118.8 52.9Q93.4 63.0 93.5 90.3Q66.2 91.1 57.0 116.8Q31.1 108.3 13.6 129.3' fill='none' stroke='white' stroke-opacity='0.2' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --haunt-moon: #efe6c4; --haunt-moon-dim: rgba(239, 230, 196, .04); --haunt-halo: rgba(239, 230, 196, .06);
+  --haunt-horizon: rgba(155, 224, 138, .05); --haunt-fog: rgba(185, 176, 201, .09);
+  --haunt-ground: #0b0812; --haunt-bat: #30263f; --haunt-ghost: rgba(214, 245, 206, .17); --haunt-spider: rgba(185, 176, 201, .6);
+}
+:root[data-theme="light"] {
+  --haunt-stars: none;
+  --haunt-web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 170'%3E%3Cpath d='M0 0L167.1 17.6M0 0L153.5 68.3M0 0L120.8 116.7M0 0L73.6 151.0M0 0L17.6 167.1M27.8 2.9Q23.5 6.3 25.6 11.4Q20.1 13.6 20.1 19.5Q14.3 19.6 12.3 25.2Q6.7 23.3 2.9 27.8M57.7 6.1Q48.7 13.0 53.0 23.6Q41.7 28.1 41.7 40.3Q29.5 40.7 25.4 52.1Q13.9 48.3 6.1 57.7M91.5 9.6Q77.2 20.7 84.0 37.4Q66.1 44.6 66.2 63.9Q46.9 64.5 40.3 82.7Q22.0 76.6 9.6 91.5M129.3 13.6Q109.1 29.2 118.8 52.9Q93.4 63.0 93.5 90.3Q66.2 91.1 57.0 116.8Q31.1 108.3 13.6 129.3' fill='none' stroke='%231d1a24' stroke-opacity='0.16' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  --haunt-moon: #d8d0e6; --haunt-moon-dim: transparent; --haunt-halo: rgba(122, 111, 145, .04);
+  --haunt-horizon: rgba(45, 106, 31, .03); --haunt-fog: rgba(122, 111, 145, .05);
+  --haunt-ground: rgba(29, 26, 36, .05); --haunt-bat: rgba(29, 26, 36, .09); --haunt-ghost: rgba(77, 69, 96, .16); --haunt-spider: rgba(29, 26, 36, .5);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --haunt-stars: none;
+    --haunt-web: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 170'%3E%3Cpath d='M0 0L167.1 17.6M0 0L153.5 68.3M0 0L120.8 116.7M0 0L73.6 151.0M0 0L17.6 167.1M27.8 2.9Q23.5 6.3 25.6 11.4Q20.1 13.6 20.1 19.5Q14.3 19.6 12.3 25.2Q6.7 23.3 2.9 27.8M57.7 6.1Q48.7 13.0 53.0 23.6Q41.7 28.1 41.7 40.3Q29.5 40.7 25.4 52.1Q13.9 48.3 6.1 57.7M91.5 9.6Q77.2 20.7 84.0 37.4Q66.1 44.6 66.2 63.9Q46.9 64.5 40.3 82.7Q22.0 76.6 9.6 91.5M129.3 13.6Q109.1 29.2 118.8 52.9Q93.4 63.0 93.5 90.3Q66.2 91.1 57.0 116.8Q31.1 108.3 13.6 129.3' fill='none' stroke='%231d1a24' stroke-opacity='0.16' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
+    --haunt-moon: #d8d0e6; --haunt-moon-dim: transparent; --haunt-halo: rgba(122, 111, 145, .04);
+    --haunt-horizon: rgba(45, 106, 31, .03); --haunt-fog: rgba(122, 111, 145, .05);
+    --haunt-ground: rgba(29, 26, 36, .05); --haunt-bat: rgba(29, 26, 36, .09); --haunt-ghost: rgba(77, 69, 96, .16); --haunt-spider: rgba(29, 26, 36, .5);
+  }
+}
+html::before, html::after, body::before, body::after, main::before, main::after, .site-header::before {
+  content: ""; position: fixed; pointer-events: none; background-repeat: no-repeat;
+}
+/* Sky: stars, a crescent moon under its halo, a low green glow on the horizon; on wide screens a web in the corner */
+html::before {
+  --r: clamp(22px, 2.6vw, 40px); --mx: max(56px, calc((100vw - 60rem) / 4)); --my: 16vh;
+  --m: var(--haunt-moon-dim); --w: none;
+  inset: 0; z-index: -8;
+  background-image:
+    radial-gradient(circle at right var(--mx) top var(--my), var(--haunt-halo), transparent calc(var(--r) * 5)),
+    radial-gradient(circle at right calc(var(--mx) + var(--r) * .42) top calc(var(--my) - var(--r) * .3), var(--bg) 0 calc(var(--r) * .9), transparent calc(var(--r) * .9 + 1.5px)),
+    radial-gradient(circle at right var(--mx) top var(--my), var(--m) 0 var(--r), transparent calc(var(--r) + 1.5px)),
+    var(--w),
+    linear-gradient(to top, var(--haunt-horizon), transparent 38vh),
+    var(--haunt-stars);
+  background-size: auto, auto, auto, clamp(120px, 11vw, 176px), auto, 100% 70%;
+  background-position: 0 0, 0 0, 0 0, left top, 0 0, top center;
+}
+/* Graveyard silhouette along the bottom edge */
+html::after {
+  left: 0; right: 0; bottom: 0; height: clamp(84px, 14vh, 150px); z-index: -7;
+  background: var(--haunt-ground);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 140' preserveAspectRatio='xMidYMax meet'%3E %3Cpath d='M0 140V118Q120 104 240 112T480 110T720 114Q760 118.7 800 118V140z'/%3E %3Cpath d='M70 117V86A16 16 0 0 1 102 86V117z'/%3E %3Cpath transform='rotate(-7 170 112)' d='M156 115V92A14 14 0 0 1 184 92V115z'/%3E %3Cpath d='M262 113V76h-9v-8h9V57h8v11h9v8h-9V113z'/%3E %3Cpath d='M326 114V80L341 64L356 80V114z'/%3E %3Cpath d='M410 113V99A10 10 0 0 1 430 99V113z'/%3E %3Cpath d='M471 113C473 92 468 72 474 50h5C475 72 481 92 482 113z'/%3E %3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' d='M475 72Q461 60 447 58M477 63Q491 49 507 47M476 82Q493 75 501 64M475 57Q470 41 461 35M478 54Q485 38 494 31'/%3E %3Cpath d='M560 101H760v4H560zM560 90H760v3H560z'/%3E%3Cpath d='M564.5 112V86h3V112z M561.5 87 L566 76 L570.5 87z'/%3E%3Cpath d='M579.5 112V86h3V112z M576.5 87 L581 76 L585.5 87z'/%3E%3Cpath d='M594.5 112V86h3V112z M591.5 87 L596 76 L600.5 87z'/%3E%3Cpath d='M609.5 112V86h3V112z M606.5 87 L611 76 L615.5 87z'/%3E%3Cpath d='M624.5 112V86h3V112z M621.5 87 L626 76 L630.5 87z'/%3E%3Cpath d='M639.5 112V86h3V112z M636.5 87 L641 76 L645.5 87z'/%3E%3Cpath d='M654.5 112V86h3V112z M651.5 87 L656 76 L660.5 87z'/%3E%3Cpath d='M669.5 112V86h3V112z M666.5 87 L671 76 L675.5 87z'/%3E%3Cpath d='M684.5 112V86h3V112z M681.5 87 L686 76 L690.5 87z'/%3E%3Cpath d='M699.5 112V86h3V112z M696.5 87 L701 76 L705.5 87z'/%3E%3Cpath d='M714.5 112V86h3V112z M711.5 87 L716 76 L720.5 87z'/%3E%3Cpath d='M729.5 112V86h3V112z M726.5 87 L731 76 L735.5 87z'/%3E%3Cpath d='M744.5 112V86h3V112z M741.5 87 L746 76 L750.5 87z'/%3E %3C/svg%3E") left bottom / auto 100% repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 140' preserveAspectRatio='xMidYMax meet'%3E %3Cpath d='M0 140V118Q120 104 240 112T480 110T720 114Q760 118.7 800 118V140z'/%3E %3Cpath d='M70 117V86A16 16 0 0 1 102 86V117z'/%3E %3Cpath transform='rotate(-7 170 112)' d='M156 115V92A14 14 0 0 1 184 92V115z'/%3E %3Cpath d='M262 113V76h-9v-8h9V57h8v11h9v8h-9V113z'/%3E %3Cpath d='M326 114V80L341 64L356 80V114z'/%3E %3Cpath d='M410 113V99A10 10 0 0 1 430 99V113z'/%3E %3Cpath d='M471 113C473 92 468 72 474 50h5C475 72 481 92 482 113z'/%3E %3Cpath fill='none' stroke='black' stroke-width='3' stroke-linecap='round' d='M475 72Q461 60 447 58M477 63Q491 49 507 47M476 82Q493 75 501 64M475 57Q470 41 461 35M478 54Q485 38 494 31'/%3E %3Cpath d='M560 101H760v4H560zM560 90H760v3H560z'/%3E%3Cpath d='M564.5 112V86h3V112z M561.5 87 L566 76 L570.5 87z'/%3E%3Cpath d='M579.5 112V86h3V112z M576.5 87 L581 76 L585.5 87z'/%3E%3Cpath d='M594.5 112V86h3V112z M591.5 87 L596 76 L600.5 87z'/%3E%3Cpath d='M609.5 112V86h3V112z M606.5 87 L611 76 L615.5 87z'/%3E%3Cpath d='M624.5 112V86h3V112z M621.5 87 L626 76 L630.5 87z'/%3E%3Cpath d='M639.5 112V86h3V112z M636.5 87 L641 76 L645.5 87z'/%3E%3Cpath d='M654.5 112V86h3V112z M651.5 87 L656 76 L660.5 87z'/%3E%3Cpath d='M669.5 112V86h3V112z M666.5 87 L671 76 L675.5 87z'/%3E%3Cpath d='M684.5 112V86h3V112z M681.5 87 L686 76 L690.5 87z'/%3E%3Cpath d='M699.5 112V86h3V112z M696.5 87 L701 76 L705.5 87z'/%3E%3Cpath d='M714.5 112V86h3V112z M711.5 87 L716 76 L720.5 87z'/%3E%3Cpath d='M729.5 112V86h3V112z M726.5 87 L731 76 L735.5 87z'/%3E%3Cpath d='M744.5 112V86h3V112z M741.5 87 L746 76 L750.5 87z'/%3E %3C/svg%3E") left bottom / auto 100% repeat-x;
+}
+/* Fog: soft banks that drift sideways */
+body::before {
+  left: -50vw; width: 200vw; bottom: 0; height: 75vh; z-index: -5;
+  background-image:
+    radial-gradient(ellipse 18% 20% at 18% 82%, var(--haunt-fog), transparent 70%),
+    radial-gradient(ellipse 14% 15% at 42% 66%, var(--haunt-fog), transparent 70%),
+    radial-gradient(ellipse 20% 22% at 63% 88%, var(--haunt-fog), transparent 70%),
+    radial-gradient(ellipse 15% 14% at 86% 72%, var(--haunt-fog), transparent 70%),
+    radial-gradient(ellipse 12% 10% at 30% 40%, var(--haunt-fog), transparent 70%);
+}
+/* Bats: at 80rem and wider they rest in the top right gutter; with motion allowed they leave every 26 s, fly across and come back */
+body::after {
+  --bw: clamp(110px, 12vw, 176px); --bat-rest: 115vw;
+  top: 0; left: 0; z-index: -1; width: var(--bw); aspect-ratio: 192 / 72;
+  translate: var(--bat-rest) 2vh;
+  background: var(--haunt-bat);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 72'%3E %3Cdefs%3E%3Cpath id='h' d='M32 9L30.4 6.2L29.5 10.2C27.2 10.7 25.2 12.2 24 14.2C19 9 10 7 2 10C5 12 7 15 7 18C10 16 13 16 15 18.5C17 16.5 20 16.5 22 19C24 17 27 17.5 28.5 20C30 21.5 31 22.5 32 24z'/%3E %3Cg id='b'%3E%3Cuse href='%23h'/%3E%3Cuse href='%23h' transform='matrix(-1 0 0 1 64 0)'/%3E%3C/g%3E%3C/defs%3E %3Cuse href='%23b' transform='translate(0 30)'/%3E %3Cuse href='%23b' transform='translate(78 4) scale(.72)'/%3E %3Cuse href='%23b' transform='translate(132 40) scale(.56)'/%3E %3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 72'%3E %3Cdefs%3E%3Cpath id='h' d='M32 9L30.4 6.2L29.5 10.2C27.2 10.7 25.2 12.2 24 14.2C19 9 10 7 2 10C5 12 7 15 7 18C10 16 13 16 15 18.5C17 16.5 20 16.5 22 19C24 17 27 17.5 28.5 20C30 21.5 31 22.5 32 24z'/%3E %3Cg id='b'%3E%3Cuse href='%23h'/%3E%3Cuse href='%23h' transform='matrix(-1 0 0 1 64 0)'/%3E%3C/g%3E%3C/defs%3E %3Cuse href='%23b' transform='translate(0 30)'/%3E %3Cuse href='%23b' transform='translate(78 4) scale(.72)'/%3E %3Cuse href='%23b' transform='translate(132 40) scale(.56)'/%3E %3C/svg%3E") center / contain no-repeat;
+}
+/* Wide screens only: a ghost, a jack-o'-lantern and a spider in the side gutters, a bright moon and the bats' resting place */
+main::before, main::after, .site-header::before { display: none; }
+@media (min-width: 80rem) {
+  html::before { --m: var(--haunt-moon); --w: var(--haunt-web); }
+  body::after { --bat-rest: max(calc(100vw - var(--bw) - 1rem), calc(50vw + 30rem)); }
+  main::before {
+    display: block; left: max(1.5rem, calc((100vw - 60rem) / 4 - 2.5rem)); bottom: 18vh; z-index: -6;
+    width: clamp(56px, 5.5vw, 88px); aspect-ratio: 3 / 4;
+    background: var(--haunt-ghost);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E %3Cpath fill-rule='evenodd' d='M30 4C14 4 6 16 6 32V72Q11 65 16 71Q21 77 26 71Q30 65 34 71Q39 77 44 71Q49 65 54 72V32C54 16 46 4 30 4z M19 30a3.2 4.6 0 1 0 6.4 0a3.2 4.6 0 1 0-6.4 0z M34.6 30a3.2 4.6 0 1 0 6.4 0a3.2 4.6 0 1 0-6.4 0z M26 44a4 5.4 0 1 0 8 0a4 5.4 0 1 0-8 0z'/%3E %3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E %3Cpath fill-rule='evenodd' d='M30 4C14 4 6 16 6 32V72Q11 65 16 71Q21 77 26 71Q30 65 34 71Q39 77 44 71Q49 65 54 72V32C54 16 46 4 30 4z M19 30a3.2 4.6 0 1 0 6.4 0a3.2 4.6 0 1 0-6.4 0z M34.6 30a3.2 4.6 0 1 0 6.4 0a3.2 4.6 0 1 0-6.4 0z M26 44a4 5.4 0 1 0 8 0a4 5.4 0 1 0-8 0z'/%3E %3C/svg%3E") center / contain no-repeat;
+  }
+  main::after {
+    display: block; left: max(1.5rem, calc((100vw - 60rem) / 4 - 2.25rem)); bottom: 1.5vh; z-index: -4;
+    width: clamp(56px, 4.5vw, 76px); aspect-ratio: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 60'%3E %3Cpath fill='%233f5f22' d='M30 13Q29 4 36 1l2 3Q33 6 34.5 13z'/%3E %3Cellipse cx='19' cy='36' rx='14' ry='19' fill='%23b8541a'/%3E%3Cellipse cx='45' cy='36' rx='14' ry='19' fill='%23b8541a'/%3E %3Cellipse cx='32' cy='36' rx='15.5' ry='21.5' fill='%23d9681f'/%3E %3Cpath fill='%23ffd25e' d='M19 30L25 21L29 31zM35 31L39 21L45 30zM30 37L32 33L34 37zM16 41Q32 54 48 41L44.5 42.5L41.5 46.5L38 43L35 47.5L32 44L29 47.5L26 43L22.5 46.5L19.5 42.5z'/%3E %3C/svg%3E") center 70% / 78% no-repeat, radial-gradient(circle at 50% 62%, rgba(255, 170, 60, .30), transparent 68%);
+  }
+  .site-header::before {
+    display: block; top: 0; left: clamp(58px, 5.4vw, 86px); z-index: -2;
+    width: 18px; height: 48px;
+    background: var(--haunt-spider);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 64'%3E %3Cpath d='M12 0V36' stroke='black' stroke-width='.8'/%3E %3Cg fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'%3E %3Cpath d='M9 42L3 37L1 41M9 44L2 44L0 48M9 46L3 50L2 55M10 48L6 54L6 59M15 42L21 37L23 41M15 44L22 44L24 48M15 46L21 50L22 55M14 48L18 54L18 59'/%3E%3C/g%3E %3Ccircle cx='12' cy='38.5' r='3.2'/%3E%3Cellipse cx='12' cy='46' rx='4.8' ry='6'/%3E %3C/svg%3E") center top / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 64'%3E %3Cpath d='M12 0V36' stroke='black' stroke-width='.8'/%3E %3Cg fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round'%3E %3Cpath d='M9 42L3 37L1 41M9 44L2 44L0 48M9 46L3 50L2 55M10 48L6 54L6 59M15 42L21 37L23 41M15 44L22 44L24 48M15 46L21 50L22 55M14 48L18 54L18 59'/%3E%3C/g%3E %3Ccircle cx='12' cy='38.5' r='3.2'/%3E%3Cellipse cx='12' cy='46' rx='4.8' ry='6'/%3E %3C/svg%3E") center top / contain no-repeat;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html::before { animation: haunt-breathe 9s ease-in-out infinite alternate; }
+  body::before { animation: haunt-fog 48s ease-in-out infinite alternate, haunt-breathe 13s ease-in-out infinite alternate; }
+  main::before { animation: haunt-ghost 7s ease-in-out infinite alternate; }
+  main::after { animation: haunt-flicker 4.2s linear infinite; }
+  .site-header::before { animation: haunt-spider 6s ease-in-out infinite alternate; }
+  body::after { animation: haunt-fly 26s linear infinite, haunt-flap .42s ease-in-out infinite alternate; }
+  @keyframes haunt-breathe { from { opacity: .72; } to { opacity: 1; } }
+  @keyframes haunt-fog { from { translate: -14vw 0; } to { translate: 14vw 0; } }
+  @keyframes haunt-ghost { from { translate: 0 0; rotate: -4deg; opacity: .55; } to { translate: 1vw -7vh; rotate: 4deg; opacity: 1; } }
+  @keyframes haunt-flicker { 0%, 100% { opacity: 1; } 18% { opacity: .9; } 21% { opacity: 1; } 47% { opacity: .93; } 70% { opacity: 1; } 73% { opacity: .86; } 76% { opacity: 1; } }
+  @keyframes haunt-spider { from { translate: 0 0; } to { translate: 0 3.5rem; } }
+  @keyframes haunt-fly {
+    0%, 40%, 100% { translate: var(--bat-rest) 2vh; }
+    48% { translate: 115vw 3vh; } 48.01% { translate: -30vw 22vh; }
+    62% { translate: 12vw 12vh; } 76% { translate: 48vw 18vh; } 90% { translate: calc(100vw - var(--bw) - 11vw) 9vh; }
+  }
+  @keyframes haunt-flap { from { scale: 1 1; } to { scale: 1 .62; } }
+}
+@media print, (forced-colors: active) {
+  html::before, html::after, body::before, body::after, main::before, main::after, .site-header::before { display: none; }
+}
