@@ -1288,3 +1288,13 @@ The test fails on this machine with 422 (or 409) at POST /verify. It fails ident
 - Not checked: Safari and Firefox; a real phone; a screen reader; a real display (the faint tints in e, f and l were measured from PNGs only); the moving scene beyond 2 s after load (bats in flight, fog drift) in screenshots; the live site, which still runs the build of 30d80d6 and was not redeployed. WCAG 2.2.2 Pause, Stop, Hide: the scene keeps moving for as long as the page is open and the page has no control to stop it; only the reduced-motion setting, print or forced colours stop it. Whether that is enough was not checked.
 - Owner follow-up, not done: `docs/DEMO_VIDEO_SCRIPT.md` line 5 says shots 2 to 5 can be filmed on the live site or locally. After this commit a local run shows the animated background and the live site does not, so film all shots from one of them.
 - Spec or task reference: none (no spec; a visual change).
+
+## 2026-12-04: CI fix, opentelemetry-api capped below 1.46
+- Feature: dependency fix (no spec task).
+- Surface: Kiro IDE.
+- Goal: make CI pass again. CI run 19 on 4690340 failed in "Run tests": `opentelemetry-api` 1.46.0, released after run 18 passed on 3909665, changed `get_logger()`, and FastAPI's built-in telemetry still calls it the old way, so every web request in the tests raised `TypeError: get_logger() takes 1 positional argument but 3 positional arguments (and 1 keyword-only argument) were given`. `fastapi` and `mcp` both depend on `opentelemetry-api`; Ghost does not import it. The local virtual environment still had 1.45.3, so the suite passed on this Mac.
+- How it was found: the Owner's reviewer, outside Kiro, installed commit 4690340 into a fresh Python 3.11 virtual environment as CI does (`pip install -e .`, which takes the newest releases) and got the `TypeError` above in the web tests. With only `opentelemetry-api` set back to 1.45.3, the same tests passed. With the cap added, the full suite on Python 3.11 gave 2185 passed, 4 skipped, 0 failed.
+- What was done: one constraint, `"opentelemetry-api<1.46"`, with a one-line comment, added after `"fastapi"` in the dependencies of `pyproject.toml`. No code change.
+- Checks: four targeted test files (web flow, haunted background, accessibility, repo hygiene) on this Mac: 25 passed, 0 skipped, 0 failed. This Mac's virtual environment already had 1.45.3, so that run cannot show the cap works; CI on this commit: not known when this entry was written.
+- Not checked: when a later `opentelemetry-api` or FastAPI release removes the need for the cap; the live site, which still runs the build of 30d80d6 and was not rebuilt.
+- Spec or task reference: none (a dependency fix).

@@ -18,6 +18,8 @@ dependencies = [
     "pyyaml",
     "jsonschema",
     "fastapi",
+    # opentelemetry-api 1.46.0 changed get_logger(); FastAPI's built-in telemetry still calls it the old way.
+    "opentelemetry-api<1.46",
     "uvicorn",
     "jinja2",
     "mcp",
