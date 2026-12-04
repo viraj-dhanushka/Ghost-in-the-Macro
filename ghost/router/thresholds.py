@@ -83,9 +83,23 @@ def parse_thresholds(text: str) -> RoutingThresholds:
     raise ThresholdError("no fenced YAML block with routing_thresholds found")
 
 
+def packaged_path() -> Path:
+    """The copy shipped inside the package (ghost/data/), for installs without the repository's .kiro/ folder."""
+    return Path(__file__).resolve().parents[1] / "data" / "routing-thresholds.md"
+
+
 def load_thresholds(path: str | Path | None = None) -> RoutingThresholds:
-    """Load thresholds from ``path`` (default: the steering file)."""
-    p = Path(path) if path is not None else default_path()
+    """Load thresholds from ``path``. With no path: the steering file, else the packaged copy (a uvx install)."""
+    if path is not None:
+        p = Path(path)
+    else:
+        steering, packaged = default_path(), packaged_path()
+        if steering.is_file():
+            p = steering
+        elif packaged.is_file():
+            p = packaged
+        else:
+            raise ThresholdError(f"cannot read the routing thresholds: neither {steering} nor {packaged} exists")
     try:
         text = p.read_text(encoding="utf-8")
     except OSError as exc:

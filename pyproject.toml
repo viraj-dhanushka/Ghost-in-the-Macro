@@ -33,6 +33,8 @@ ghost-mcp = "mcp_server.server:main"
 include = ["ghost*", "mcp_server*", "web*"]
 
 [tool.setuptools.package-data]
+# Copies of two .kiro/steering files, for installs without the repository (uvx, pip); the steering files are the source.
+"ghost" = ["data/*.md"]
 "ghost.referee" = ["script/*.py"]
 "ghost.report" = ["schema/*.json"]
 

@@ -102,10 +102,17 @@ def derive_mapping(workbook: str | Path):
     return generate_mapping(a.wb, a.roles), a  # type: ignore[arg-type]
 
 
-def _semantics_text() -> str:
+def _semantics_candidates() -> list[Path]:
+    """Where the Excel semantics table can be, in order. The last is the copy shipped inside the package
+    (ghost/data/), for installs without the repository (uvx, pip)."""
     root = Path(__file__).resolve().parent.parent
-    for p in (root / ".kiro" / "steering" / "excel-semantics.md",
-              root / "plugin" / "skills" / "guardrails" / "references" / "excel-semantics.md"):
+    return [root / ".kiro" / "steering" / "excel-semantics.md",
+            root / "plugin" / "skills" / "guardrails" / "references" / "excel-semantics.md",
+            Path(__file__).resolve().parent / "data" / "excel-semantics.md"]
+
+
+def _semantics_text() -> str:
+    for p in _semantics_candidates():
         if p.is_file():
             text = p.read_text(encoding="utf-8")
             if text.startswith("---"):  # drop the Kiro front matter
