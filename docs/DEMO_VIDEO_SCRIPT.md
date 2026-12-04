@@ -2,7 +2,7 @@
 
 Total: 2:53 (173 s). Every shot is something the repository really does; the check column says how to confirm it before you record. Record in one browser window, dark theme, about 1280 px wide. Do not show an AWS console or run any `atx` or `aws` command: nothing in the AWS Transform lane has been run.
 
-Which build to film: the live site runs the build of commit 30d80d6 (checked on 2026-11-27 with `scripts/preflight_demo.sh`, including `/kiro`). Run the preflight again on the day you record. Shots 2 to 5 can be filmed on the live site, or locally with `.venv/bin/python -m uvicorn web.app:app --port 8080` and http://127.0.0.1:8080. Commands in the shots are run from the repository root with `.venv/bin/python -m ghost.cli ...`: no `ghost` executable is installed.
+Which build to film: the live site runs the build of commit bbd4559 (checked on 2026-12-04 with `scripts/preflight_demo.sh`, including `/kiro`), which has the animated Halloween background, like a local run of the current repository. Run the preflight again on the day you record. Shots 2 to 5 can be filmed on the live site, or locally with `.venv/bin/python -m uvicorn web.app:app --port 8080` and http://127.0.0.1:8080. Commands in the shots are run from the repository root with `.venv/bin/python -m ghost.cli ...`: no `ghost` executable is installed.
 
 | Time | Shot | Say | What really happens | Check |
 |---|---|---|---|---|

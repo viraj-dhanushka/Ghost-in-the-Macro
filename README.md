@@ -6,7 +6,7 @@
 
 **Live:** https://gh-180dc96b077a480c8aba859ff54261f2.ecs.us-east-1.on.aws (the hosted copy will be taken down after judging)
 
-The live site runs the build of commit 30d80d6 (checked on 2026-11-27); the screenshot is from a local run of an earlier commit, 3e5e510 (2026-11-26); the web templates and styles changed after it, and whether the verdict card looks different on 30d80d6 is not checked. Later commits change documentation, specs, tests, the ledger script scripts/kiro_ledger.py, the plugin/ and crew-app/ folders, the counts file web/kiro_facts.json and the stylesheet web/static/style.css (an animated Halloween background behind every page, which the live site does not have), and add packaged copies of two steering files (`ghost/data/`) with a fallback in `ghost/router/thresholds.py` and `ghost/handoff.py` that reads them only when the repository's `.kiro/steering` files are missing, as in a uvx install (the Crew app and the Power). The web app should behave the same, because the Docker image includes `.kiro/steering/routing-thresholds.md` and the web app does not build the hand-off kit; a rebuilt image: not checked. So the live /kiro page shows the counts from 30d80d6 (9 specs, 68 correctness properties), while the numbers in this README are current.
+The live site runs the build of commit bbd4559 (deployed and checked on 2026-12-04 with `scripts/preflight_demo.sh` and one haunted-sample run in a browser), so its `/kiro` page shows the same counts as the table below (10 specs, 76 correctness properties). The screenshot is from a local run of an earlier commit, 3e5e510 (2026-11-26); the web templates and styles changed after it, including the animated Halloween background, and whether the verdict card looks different now is not checked.
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,7 @@ This repository was built with Kiro [specs](.kiro/specs/), [agent hooks](.kiro/h
 | Property ledger rows | 76 | `docs/KIRO_PROPERTY_LEDGER.md` |
 <!-- kiro-table:end -->
 
-The story behind these numbers, with what was not used or not verified, is in [`docs/KIRO_STORY.md`](docs/KIRO_STORY.md); the property-by-property table is [`docs/KIRO_PROPERTY_LEDGER.md`](docs/KIRO_PROPERTY_LEDGER.md); the web app serves the same counts at `/kiro` (the live copy shows the counts from commit 30d80d6).
+The story behind these numbers, with what was not used or not verified, is in [`docs/KIRO_STORY.md`](docs/KIRO_STORY.md); the property-by-property table is [`docs/KIRO_PROPERTY_LEDGER.md`](docs/KIRO_PROPERTY_LEDGER.md); the web app serves the same counts at `/kiro` (the live copy runs the build of commit bbd4559).
 
 ## What it does
 
