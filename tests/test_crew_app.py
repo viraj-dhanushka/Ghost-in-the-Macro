@@ -15,6 +15,8 @@ SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 BUILD_FILES = ("package.json", "pyproject.toml", "setup.py")
 FORBIDDEN_FIELDS = ("setup", "crons", "backend", "ui", "agents")
 URL = "https://github.com/viraj-dhanushka/Ghost-in-the-Macro/tree/main/crew-app"
+REPO_URL = "https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App"
+REPO_INSTALL = "kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App.git --ref main"
 SECRET = re.compile(r"AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY"
                     r"|(?i:api[_-]?key|secret|token|password)\s*[:=]\s*[\"'][^\"']{8,}")
 HOME_PATH = re.compile(r"/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+|[A-Za-z]:\\Users\\")
@@ -178,18 +180,19 @@ def test_readme_says_what_was_not_checked():
         assert need in text
     assert "approve a Ghost tool" in text and "10 minutes" in text
     assert "kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app" in text
+    assert REPO_URL in text and REPO_INSTALL in text
 
 
 def test_devpost_text_is_short_honest_and_starts_with_the_url():
     text = (APP / "DEVPOST.md").read_text(encoding="utf-8")
-    assert text.startswith(URL + "\n")
+    assert text.startswith(REPO_URL + "\n")
     assert len(text.split()) <= 150
     assert "crew-app/" in text
     assert "not in the Crew App Store" in text
     assert "Kiro Crew 0.14.1" in text and "3 December 2026" in text and "F-001" in text
     assert "14 tools" in text and "eight skills" in text
     assert "Not checked in Crew" in text
-    assert "kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app" in text
+    assert REPO_INSTALL in text
 
 
 def test_main_readme_has_the_crew_app_section():
@@ -197,6 +200,11 @@ def test_main_readme_has_the_crew_app_section():
     assert "## Kiro Crew app" in text
     section = text.split("## Kiro Crew app", 1)[1].split("\n## ", 1)[0]
     assert URL in section
+    assert REPO_URL in section
     assert "--subdirectory crew-app" in section
     assert "not in the Crew App Store" in section
     assert "Not checked in Crew" in section
+
+
+def test_the_app_folder_carries_the_repository_licence():
+    assert (APP / "LICENSE").read_bytes() == (ROOT / "LICENSE").read_bytes()

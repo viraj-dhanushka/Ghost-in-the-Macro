@@ -35,7 +35,7 @@ This repository was built with Kiro [specs](.kiro/specs/), [agent hooks](.kiro/h
 | Requirements headings | 101 | `.kiro/specs/*/requirements.md` |
 | Correctness properties written in design.md | 76 | `.kiro/specs/*/design.md` |
 | Spec tasks done | 318 | `.kiro/specs/*/tasks.md` |
-| Spec tasks open | 34 | `.kiro/specs/*/tasks.md` |
+| Spec tasks open | 35 | `.kiro/specs/*/tasks.md` |
 | Steering files | 6 | `.kiro/steering/*.md` |
 | Hooks | 6 | `.kiro/hooks/*.json` |
 | Custom agents | 4 | `.kiro/agents/*.json` |
@@ -299,6 +299,8 @@ The folder [`crew-app/`](https://github.com/viraj-dhanushka/Ghost-in-the-Macro/t
 ```
 kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app
 ```
+
+The same files are also published as their own repository, [Ghost-in-the-Macro-Crew-App](https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App), made from `crew-app/` with `git subtree split`. To install from it: `kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App.git --ref main`.
 
 The app starts disabled. Crew refused the command-line enable, and enabling it in the dashboard (Apps, Library, Ghost in the Macro, Enable) worked. Command-line enable after that: not checked. `crew-app/README.md` has the details and what it needs (Kiro Crew 0.13.0 or later, `uv`, LibreOffice).
 

@@ -1248,6 +1248,15 @@ The test fails on this machine with 422 (or 409) at POST /verify. It fails ident
 - Not checked: `record_decision`, `generate_proof_report` and `mutation_check` in Crew; which tool each unopened step called; what Trust covers; a Crew screen listing the tools and skills; the command-line enable after the dashboard trust; the Power after the fix.
 - Spec or task reference: `.kiro/specs/kiro-crew-app/` tasks 13 and 14
 
+## 2026-12-04: the Crew app as its own repository
+- Feature: app (Kiro Crew app, `crew-app/`), published also as https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App
+- Surface: Kiro IDE; Kiro Crew 0.14.1 for the install check.
+- Goal: the Devpost rules (https://kiroween.devpost.com/rules), re-read on 4 December by the Owner's reviewer, list the Best Kiro Crew App entries as "All Eligible Submissions that include a separate repo submission to a Kiro Crew app (GitHub account must match overall submission)". The prize link pointed to the `crew-app/` subfolder; a repository of the app's own removes the doubt.
+- What was done: the Owner created the empty public repository. The build agent checked it (the GitHub API showed `"private": false`; `git ls-remote` succeeded and printed nothing; a first try, before the repository was public, answered "Not Found" and "Repository not found", and the agent stopped). `crew-app/LICENSE` is a byte-for-byte copy of the root `LICENSE`. `crew-app/DEVPOST.md` now starts with the new repository's URL and its install command. `crew-app/README.md` reads correctly in both places: the two places are named, the install from the new repository comes first, and commit hashes and paths outside the folder are said to be in the Ghost in the Macro repository. `README.md`, the write-up, the spec (Requirements 6.2 and 6.4, decision 9, open question 8, sources) and task 15 link to or describe the new repository. `tests/test_crew_app.py` was changed first (the new URL and install command in the Submission_Text, the Crew README and the main README, and the licence copy); the 4 changed or new tests failed before the edits.
+- Checks: before commit A, `tests/test_crew_app.py`, `tests/test_judge_kit_docs.py`, `tests/test_writeup_links.py`, `tests/test_packaged_data.py`, `tests/test_kiro_ledger.py` and `tests/test_repo_hygiene.py` gave 68 passed, 2 failed; both failures were `tests/test_kiro_ledger.py` reporting its outputs (README.md, docs/KIRO_STORY.md, web/kiro_facts.json) stale before `scripts/kiro_ledger.py` was re-run, which is the next step. `crew-app/DEVPOST.md` is 144 words by `wc -w`. `crew-app/LICENSE` is byte-identical to `LICENSE` (`cmp`).
+- Not checked: the install from the new repository in Crew, and a Crew chat on that install (task 15).
+- Spec or task reference: `.kiro/specs/kiro-crew-app/` task 15
+
 ## 2026-11-29: Owner check of the Ghost Power in the Kiro IDE Powers panel (recorded on 2026-12-03 from the checklist rows)
 - Feature: power
 - Surface: Kiro IDE Powers panel.

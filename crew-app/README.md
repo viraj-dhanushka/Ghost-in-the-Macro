@@ -1,12 +1,14 @@
 # Ghost in the Macro: Kiro Crew app
 
-This folder is a Kiro Crew app. It gives Crew the `ghost` MCP server (14 tools) and eight skills (`autopsy`, `getting-started`, `guardrails`, `implement-from-rules`, `record-decision`, `route-migration`, `verify-migration`, `write-rules-spec`). With them, Crew can examine an Excel workbook, write its business logic as plain-English rules traced to cells, and check a Python rewrite against the original workbook recalculated by headless LibreOffice. The tools and skills are the same ones as in the repository's Kiro Power (`plugin/`).
+This is a Kiro Crew app. It gives Crew the `ghost` MCP server (14 tools) and eight skills (`autopsy`, `getting-started`, `guardrails`, `implement-from-rules`, `record-decision`, `route-migration`, `verify-migration`, `write-rules-spec`). With them, Crew can examine an Excel workbook, write its business logic as plain-English rules traced to cells, and check a Python rewrite against the original workbook recalculated by headless LibreOffice. The tools and skills are the same ones as in the Kiro Power (`plugin/`) of the Ghost in the Macro repository.
+
+The same files are in two places: the `crew-app/` folder of https://github.com/viraj-dhanushka/Ghost-in-the-Macro, and their own repository, https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App, made from that folder with `git subtree split`. Ghost's engine stays in the Ghost in the Macro repository; `uvx` installs it from there.
 
 The app has no UI page, no backend process, no cron job and no install script. It runs no macro, runs no AWS command and needs no credential.
 
 ## Not in the Crew App Store
 
-This app is not in the Crew App Store and has not been submitted to its registry. It is installed from this git subfolder. Crew labels such an install with origin "local" and keeps the source in its own git checkout.
+This app is not in the Crew App Store and has not been submitted to its registry. It is installed from git, from either place above. Installed from the subfolder, Crew labels it with origin "local" and keeps the source in its own git checkout; for the install from its own repository, see the table below.
 
 ## Needs
 
@@ -19,8 +21,16 @@ If `kirocrew doctor` reports the KAS engine (Crew's chat engine) as missing, run
 ## Install and enable
 
 ```
+kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App.git --ref main
+```
+
+Or from the folder in the Ghost in the Macro repository:
+
+```
 kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app
 ```
+
+Both install an app named `ghost-in-the-macro`. Uninstall one (`kirocrew app uninstall ghost-in-the-macro`) before installing the other; having both installed at once: not checked.
 
 The app starts disabled. Crew refuses to enable a third-party app from the command line until you trust it. The first time, enable it in the Crew dashboard: Apps, Library, Ghost in the Macro, Enable, and trust it when Crew asks. What that trust covers, this app only or all third-party apps: not checked. After that first trust, `kirocrew app enable ghost-in-the-macro` is expected to work (not checked).
 
@@ -32,17 +42,18 @@ kirocrew app info ghost-in-the-macro
 
 ## Try it
 
-First clone the repository: `git clone https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git`. Then, in a new Crew chat, ask: "Run an autopsy of `<full path to your clone>/graveyard/haunted.xlsx` and list the findings." Crew may ask you to approve a Ghost tool before it runs; answer promptly. In the Owner's first try nobody answered, and after 10 minutes Crew declined the call and that try ended with no findings. The Owner chose Trust when asked. Use the full path to `graveyard/haunted.xlsx` in that clone. The expected result is Finding F-001, with sheets Calculator and Tests and 6 formulas: free delivery uses `>50` while the discount uses `>=50`.
+First clone the Ghost in the Macro repository, which holds the sample workbook: `git clone https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git`. Then, in a new Crew chat, ask: "Run an autopsy of `<full path to your clone>/graveyard/haunted.xlsx` and list the findings." Crew may ask you to approve a Ghost tool before it runs; answer promptly. In the Owner's first try nobody answered, and after 10 minutes Crew declined the call and that try ended with no findings. The Owner chose Trust when asked. Use the full path to `graveyard/haunted.xlsx` in that clone. The expected result is Finding F-001, with sheets Calculator and Tests and 6 formulas: free delivery uses `>50` while the discount uses `>=50`.
 
 ## What was checked
 
-Checks marked "Owner" were run by the repository owner in Kiro Crew 0.14.1 on 3 December 2026, and one on 4 December. Checks marked "Build agent" were run by Kiro's agent on the same Mac, outside Crew chats (directly through Ghost's `TOOLS`, or with the `kirocrew` command line). A chat's answer is the chat's own account; "Crew's step record" is a step opened in the Crew chat view.
+Checks marked "Owner" were run by the repository owner in Kiro Crew 0.14.1 on 3 December 2026, and one on 4 December. Checks marked "Build agent" were run by Kiro's agent on the same Mac, outside Crew chats (directly through Ghost's `TOOLS`, or with the `kirocrew` command line). A chat's answer is the chat's own account; "Crew's step record" is a step opened in the Crew chat view. Commit hashes and paths outside this folder named below (for example bfd4cc0, 61d5214, `plugin/`, `mcp_server/`, `samples/`, `docs/` and `tests/`) are in the Ghost in the Macro repository. The copies of the crew-app commits in its own repository have other hashes, because `git subtree split` rewrites them.
 
 | Check | Result |
 |---|---|
-| Manifest required fields, paths inside this folder, skill copies identical to `plugin/skills/`, MCP command identical to `plugin/mcp.json`, no `package.json`, `pyproject.toml` or `setup.py` | Run by `tests/test_crew_app.py` in the repository; passes |
+| Manifest required fields, paths inside this folder, skill copies identical to `plugin/skills/`, MCP command identical to `plugin/mcp.json`, no `package.json`, `pyproject.toml` or `setup.py` | Run by `tests/test_crew_app.py` in the Ghost in the Macro repository; passes |
 | `kirocrew doctor` | Owner, before the KAS install: its only failure was the missing KAS engine; `kirocrew kas install` then installed KAS 0.66.117. Build agent, 4 December 2026: run once, no failed check; it ended "Kiro Crew is ready!" |
 | Install from the git subfolder | Installed at commit bfd4cc0. Crew shows origin "local", with the source in its own git checkout |
+| Install from its own repository | not checked yet |
 | Enable | The command-line enable was refused until the app was trusted in the dashboard. Enabled in the dashboard; `kirocrew app info ghost-in-the-macro` then showed `"enabled": true` |
 | Manifest Crew read | Build agent: `kirocrew app info ghost-in-the-macro` prints the manifest Crew holds; it is identical to `app.json`. The Crew Gateway's manifest endpoint was not used (it needs a gateway token) |
 | Permissions | The manifest declares none, and none were asked for at install or enable. Build agent, after the chats: `kirocrew app info` shows `approvedGrants` with empty `api` and `events`. Approving tool calls in chat is separate (next row) |
@@ -57,4 +68,4 @@ Checks marked "Owner" were run by the repository owner in Kiro Crew 0.14.1 on 3 
 | `record_decision`, `generate_proof_report`, `mutation_check` | not checked in Crew (they write into a migration folder) |
 | Command-line enable after the dashboard trust | not checked |
 
-The skills in `skills/` are copies of `plugin/skills/`. A test fails if they differ.
+The skills in `skills/` are copies of `plugin/skills/` in the Ghost in the Macro repository, where a test fails if they differ.

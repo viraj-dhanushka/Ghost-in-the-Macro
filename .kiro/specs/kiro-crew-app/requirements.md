@@ -135,9 +135,9 @@ These findings come from the four pages listed under Sources. Where a page diffe
 #### Acceptance Criteria
 
 1. THE repository SHALL contain `crew-app/DEVPOST.md`, holding the Submission_Text (Owner decision: inside the App_Root, replacing the earlier proposal of `docs/DEVPOST_CREW_APP.md`).
-2. THE Submission_Text SHALL start with the public repository URL https://github.com/viraj-dhanushka/Ghost-in-the-Macro/tree/main/crew-app.
+2. THE Submission_Text SHALL start with the public repository URL https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App.
 3. THE Submission_Text SHALL describe the features and functionality in no more than 150 words: the 14 Ghost_Tools, the eight skills, the Referee-based proof, and the install command.
-4. THE Submission_Text SHALL state that the app is installed from the git subfolder and is not in the Crew App Store.
+4. THE Submission_Text SHALL say which install the Owner checks were made on, and that the app is not in the Crew App Store.
 5. WHILE the Owner_Checks in Requirement 3 have not passed, THE Submission_Text SHALL say "not checked in Crew" for the end-to-end autopsy and SHALL NOT say that the app was demonstrated in Crew.
 6. WHEN the Owner_Checks have passed, THE Submission_Text SHALL state the autopsy result (Finding F-001) and the Crew version the Owner recorded.
 7. THE Submission_Text SHALL contain no figure that was not produced by a run recorded in the repository. The test count, if given, SHALL be the count from a full run made after the last code change, stated with its date.
@@ -201,7 +201,7 @@ To be refined in `design.md`. Each will cite the requirements it validates.
 5. **MCP entry format.** The page says `mcpServers` uses "the same format as mcp.json". `plugin/mcp.json` also has `type: "stdio"` and a `$schema` key. Whether Crew accepts or ignores those is not stated. The design should copy `command` and `args` and add `type` only if testing shows it is needed.
 6. **Agent format.** The four pages show an `agents` path field but no agent JSON schema. The `.kiro/agents/*.json` files (for example `skeptic.json` with `name`, `description`, `prompt`) may not match Crew's format. Requirement 9 is therefore optional and defaults to "no agent".
 7. **Repository counters.** `scripts/kiro_ledger.py` counts spec folders, and a test checks that its generated files are not stale. A new spec folder without a `.config.kiro` file may be counted as "a folder that is not a spec", and the README, `docs/KIRO_STORY.md` and `web/kiro_facts.json` would then need regenerating. Should the design allow running the ledger script to refresh those files, or should the spec add `.config.kiro`? Both touch files outside the list in Requirement 8.
-8. **Prize rule.** The prize rule was quoted by the Owner and not re-read on the Devpost page. The Owner should confirm that a repository link to a subfolder is accepted, and whether the prize also expects the app to be listed in the App Store, which this spec does not do.
+8. **Prize rule.** The prize rule was quoted by the Owner and not re-read on the Devpost page. The Owner should confirm that a repository link to a subfolder is accepted, and whether the prize also expects the app to be listed in the App Store, which this spec does not do. Answered by decision 9.
 9. **Where the submission text lives.** Decided by the Owner: `crew-app/DEVPOST.md`. The existing `docs/DEVPOST_WRITEUP.md` has uncommitted edits that are not part of this spec; the design should say whether to leave it alone.
 
 ## Sources
@@ -212,7 +212,7 @@ Read on the day this spec was written; each date is the "Page updated" line in t
 - Apps, https://kiro.dev/docs/crew/apps/. No "Page updated" date shown in the fetched text.
 - Manifest reference, https://kiro.dev/docs/crew/apps/manifest/. No "Page updated" date shown in the fetched text.
 - Publishing & guidelines, https://kiro.dev/docs/crew/apps/publishing/. Page updated: November 18, 2026.
-- Kiroween 2026 rule text: quoted by the Owner; https://kiroween.devpost.com/ not re-read.
+- Kiroween 2026 rule text: quoted by the Owner when this spec was written (https://kiroween.devpost.com/ not re-read then). The Best Kiro Crew App line on https://kiroween.devpost.com/rules was re-read by the Owner's reviewer on 4 December 2026 (decision 9).
 
 ## Owner decisions after review
 
@@ -224,3 +224,4 @@ Read on the day this spec was written; each date is the "Page updated" line in t
 6. Baseline: 2154 passed, 4 skipped at 07b40a8, from the agent's own run, recorded as such in the usage log.
 7. 3 December 2026: the Owner chose to update the write-up lines and Submission_Text after the install, enable and F-001 autopsy, with the remaining Requirement 3 checks kept as 'not checked in Crew'. This sets aside 5.6, 5.7 and 6.5 for those checks.
 8. 3 and 4 December 2026: Requirements 3.3 and 3.4 rest on a chat's own listing, compared by the build agent with `TOOLS` and `skills/`, not on a Crew screen; 3.5 rests on the autopsy answers, which match `analyze_workbook` run directly, with the autopsy chats' steps not opened.
+9. 4 December 2026: the Devpost rules (https://kiroween.devpost.com/rules), re-read by the Owner's reviewer, list the Best Kiro Crew App entries as "All Eligible Submissions that include a separate repo submission to a Kiro Crew app (GitHub account must match overall submission)". The Owner chose to publish the app also as its own repository, https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App, a `git subtree split` of `crew-app/`, and to push it. The Submission_Text links to it. This replaces decision 5.
