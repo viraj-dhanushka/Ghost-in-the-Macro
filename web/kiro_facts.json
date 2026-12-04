@@ -24,12 +24,12 @@
       "source": ".kiro/specs/*/design.md"
     },
     {
-      "count": 318,
+      "count": 319,
       "label": "Spec tasks done",
       "source": ".kiro/specs/*/tasks.md"
     },
     {
-      "count": 35,
+      "count": 34,
       "label": "Spec tasks open",
       "source": ".kiro/specs/*/tasks.md"
     },

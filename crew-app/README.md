@@ -8,7 +8,7 @@ The app has no UI page, no backend process, no cron job and no install script. I
 
 ## Not in the Crew App Store
 
-This app is not in the Crew App Store and has not been submitted to its registry. It is installed from git, from either place above. Installed from the subfolder, Crew labels it with origin "local" and keeps the source in its own git checkout; for the install from its own repository, see the table below.
+This app is not in the Crew App Store and has not been submitted to its registry. It is installed from git, from either place above. Crew labelled both installs, from the subfolder and from its own repository, with origin "local" and kept the source in its own git checkout (see the table below).
 
 ## Needs
 
@@ -46,14 +46,14 @@ First clone the Ghost in the Macro repository, which holds the sample workbook: 
 
 ## What was checked
 
-Checks marked "Owner" were run by the repository owner in Kiro Crew 0.14.1 on 3 December 2026, and one on 4 December. Checks marked "Build agent" were run by Kiro's agent on the same Mac, outside Crew chats (directly through Ghost's `TOOLS`, or with the `kirocrew` command line). A chat's answer is the chat's own account; "Crew's step record" is a step opened in the Crew chat view. Commit hashes and paths outside this folder named below (for example bfd4cc0, 61d5214, `plugin/`, `mcp_server/`, `samples/`, `docs/` and `tests/`) are in the Ghost in the Macro repository. The copies of the crew-app commits in its own repository have other hashes, because `git subtree split` rewrites them.
+Checks marked "Owner" were run by the repository owner in Kiro Crew 0.14.1 on 3 December 2026, one on 4 December, and the install from its own repository on 4 December. Checks marked "Build agent" were run by Kiro's agent on the same Mac, outside Crew chats (directly through Ghost's `TOOLS`, or with the `kirocrew` command line). A chat's answer is the chat's own account; "Crew's step record" is a step opened in the Crew chat view. Commit hashes and paths outside this folder named below (for example bfd4cc0, 61d5214, `plugin/`, `mcp_server/`, `samples/`, `docs/` and `tests/`) are in the Ghost in the Macro repository. The copies of the crew-app commits in its own repository have other hashes, because `git subtree split` rewrites them.
 
 | Check | Result |
 |---|---|
 | Manifest required fields, paths inside this folder, skill copies identical to `plugin/skills/`, MCP command identical to `plugin/mcp.json`, no `package.json`, `pyproject.toml` or `setup.py` | Run by `tests/test_crew_app.py` in the Ghost in the Macro repository; passes |
 | `kirocrew doctor` | Owner, before the KAS install: its only failure was the missing KAS engine; `kirocrew kas install` then installed KAS 0.66.117. Build agent, 4 December 2026: run once, no failed check; it ended "Kiro Crew is ready!" |
 | Install from the git subfolder | Installed at commit bfd4cc0. Crew shows origin "local", with the source in its own git checkout |
-| Install from its own repository | not checked yet |
+| Install from its own repository | Build agent, after an uninstall and a fresh install from this repository: `kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro-Crew-App.git --ref main` fetched commit 0849a7e and installed v0.1.0; `kirocrew app info ghost-in-the-macro` showed origin "local", the source in Crew's own git checkout, `"enabled": false`, the manifest identical to `app.json` and empty `approvedGrants`; `kirocrew app enable ghost-in-the-macro` was refused ("third-party app execution is disabled"). Owner, 4 December 2026: enabled in the dashboard, which asked to trust the app again, and the Owner did; in a new chat, the "Try it" prompt word for word gave one finding, F-001, an operator conflict on the constant 50 at Calculator!B2 (Calculator!B7 tests >= 50, Calculator!B9 tests > 50), with sheets Calculator and Tests, 6 formulas, inputs B2, B3 and B4, output B11, no VBA, external links or volatile functions, nothing it cannot convert, and no Excel-saved values. Two lines are the chat's own words, not tool fields: "At exactly 50, B7 is true and B9 is false" and "Nothing was changed". Approval, model, time and credits: not noted. Step not opened: which tool it called is not checked in Crew |
 | Enable | The command-line enable was refused until the app was trusted in the dashboard. Enabled in the dashboard; `kirocrew app info ghost-in-the-macro` then showed `"enabled": true` |
 | Manifest Crew read | Build agent: `kirocrew app info ghost-in-the-macro` prints the manifest Crew holds; it is identical to `app.json`. The Crew Gateway's manifest endpoint was not used (it needs a gateway token) |
 | Permissions | The manifest declares none, and none were asked for at install or enable. Build agent, after the chats: `kirocrew app info` shows `approvedGrants` with empty `api` and `events`. Approving tool calls in chat is separate (next row) |
