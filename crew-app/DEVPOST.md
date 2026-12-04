@@ -4,4 +4,4 @@ The app is the `crew-app/` folder of the repository. It gives Kiro Crew the `gho
 
 Install: `kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app`
 
-It is not in the Crew App Store. Tested by the owner in Kiro Crew 0.14.1 on 3 December 2026: installed from the git subfolder, enabled, and an autopsy of the haunted workbook reported F-001. Not checked in Crew: the listing of the 14 tools and eight skills, which tools the chat called, and every other tool.
+It is not in the Crew App Store. Tested by the owner in Kiro Crew 0.14.1 on 3 December 2026 (one re-check on 4 December): installed from the git subfolder, enabled, and 11 of the 14 tools were run in chats, matching Ghost's own output, including F-001. Not checked in Crew: record_decision, generate_proof_report, mutation_check.

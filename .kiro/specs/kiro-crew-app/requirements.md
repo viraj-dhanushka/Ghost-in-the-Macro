@@ -59,7 +59,7 @@ These findings come from the four pages listed under Sources. Where a page diffe
 6. THE Manifest SHALL declare `skills` as eight relative paths, one for each App_Skills folder.
 7. THE Manifest SHALL declare no `agents` entry unless Requirement 9 is met.
 8. THE Manifest SHALL declare no `ui`, `backend`, `crons`, `setup`, `platform.clientInstall` or `openCommand` field.
-9. THE Manifest SHALL declare no `permissions` field (Owner decision on Open Question 3). Whether Crew needs one for an MCP server is not checked in Crew.
+9. THE Manifest SHALL declare no `permissions` field (Owner decision on Open Question 3). With none declared, Crew 0.14.1 ran 11 Ghost tools in chat after asking the Owner to approve tool calls, and `kirocrew app info` showed empty `approvedGrants`; whether another Crew setup needs a `permissions` field: not checked.
 10. THE Manifest SHALL contain no secret, token, credential or absolute path.
 11. THE Manifest SHALL declare `dependencies.commands` as `["uv"]`, because the manifest page documents that field (Owner decision on Open Question 3). LibreOffice is stated in the Crew_README and not declared.
 
@@ -223,3 +223,4 @@ Read on the day this spec was written; each date is the "Page updated" line in t
 5. The prize rule accepts the subfolder link; the description names the `crew-app/` folder.
 6. Baseline: 2154 passed, 4 skipped at 07b40a8, from the agent's own run, recorded as such in the usage log.
 7. 3 December 2026: the Owner chose to update the write-up lines and Submission_Text after the install, enable and F-001 autopsy, with the remaining Requirement 3 checks kept as 'not checked in Crew'. This sets aside 5.6, 5.7 and 6.5 for those checks.
+8. 3 and 4 December 2026: Requirements 3.3 and 3.4 rest on a chat's own listing, compared by the build agent with `TOOLS` and `skills/`, not on a Crew screen; 3.5 rests on the autopsy answers, which match `analyze_workbook` run directly, with the autopsy chats' steps not opened.

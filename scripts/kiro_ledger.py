@@ -444,8 +444,9 @@ def render_story(f: dict) -> str:
          f"Workspace files Kiro reads: {len(f['steering'])} steering files (.kiro/steering), {len(f['hooks'])} hooks (.kiro/hooks), "
          f"{len(f['agents'])} agents (.kiro/agents), {len(kiro_specs)} specs (.kiro/specs)"],
         excerpts(r".", 2, where="Hooks confirmed firing in the Kiro IDE") + excerpts(r"Analyze Requirements", 1),
-        ["Kiro Crew: " + ("used only to install and run the Crew app; not checked in Crew: the tool and skill listing, which tools the chat "
-                          "called, the manifest endpoint, other tools, doctor after the KAS install." if crew
+        ["Kiro Crew: " + ("used only to install and run the Crew app; not checked in Crew: record_decision, generate_proof_report, "
+                          "mutation_check, which tool each unopened chat step called, what Trust covers, a Crew "
+                          "screen listing the tools and skills, the command-line enable after trust." if crew
                           else "no entry in the usage log names it, so it is not claimed."),
          "Kiro Web: " + ("named in the usage log" if web_n else "no entry in the usage log names it, so it is not claimed."),
          "The log does not compare surfaces. Whether the surfaces differed for this project is not recorded here."],

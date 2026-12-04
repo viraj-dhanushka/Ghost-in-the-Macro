@@ -23,7 +23,7 @@ No symlinks. No `package.json`, `pyproject.toml` or `setup.py`, so Crew has no b
 - `mcpServers.ghost`: `command` and `args` copied from `plugin/mcp.json`. `type` and `$schema` are not copied (the docs do not settle them).
 - `skills`: `skills/<name>` for each of the eight names.
 - `dependencies.commands`: `["uv"]`. The manifest page documents this field, and a missing command blocks install. `uv` provides `uvx`. LibreOffice is not declared; the Crew_README states it instead.
-- `permissions`: none declared (Owner decision). Whether Crew needs `network` or `mcpTools` for an MCP server is not checked in Crew.
+- `permissions`: none declared (Owner decision). With none declared, Crew 0.14.1 ran 11 Ghost tools in chat after asking the Owner to approve tool calls; whether another setup needs `network` or `mcpTools`: not checked.
 - No `agents`, `ui`, `backend`, `crons`, `setup`, `platform`, `openCommand` (Owner decision: no Crew agent).
 
 ## Tests (`tests/test_crew_app.py`)

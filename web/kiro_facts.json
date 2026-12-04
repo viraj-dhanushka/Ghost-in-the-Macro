@@ -24,7 +24,7 @@
       "source": ".kiro/specs/*/design.md"
     },
     {
-      "count": 317,
+      "count": 318,
       "label": "Spec tasks done",
       "source": ".kiro/specs/*/tasks.md"
     },

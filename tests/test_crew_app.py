@@ -176,6 +176,7 @@ def test_readme_says_what_was_not_checked():
     assert "no UI page, no backend process, no cron job" in text
     for need in ("uv", "LibreOffice", "0.13.0"):
         assert need in text
+    assert "approve a Ghost tool" in text and "10 minutes" in text
     assert "kirocrew app install https://github.com/viraj-dhanushka/Ghost-in-the-Macro.git --ref main --subdirectory crew-app" in text
 
 
